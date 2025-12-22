@@ -1,179 +1,149 @@
-<!DOCTYPE html>
-<html lang="pt-PT">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ChopStudios | Fotografia, Vídeo & Multimédia</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0f0f0f;
-      --surface: #161616;
-      --text: #f5f5f5;
-      --muted: #a1a1a1;
-      --accent: #ffffff;
-    }
+<style>
+  /* NAVIGATION */
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: #0f0f0f;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 32px;
+    z-index: 999;
+  }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+  .logo-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
 
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
+  .logo-circle {
+    width: 38px;
+    height: 38px;
+    border: 2px solid #e10600; /* vermelho */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #e10600;
+  }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+  .logo-text {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #e10600;
+    font-family: 'Inter', sans-serif;
+  }
 
-    header {
-      padding: 80px 24px 100px;
-      max-width: 1200px;
-      margin: auto;
-      text-align: center;
-    }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: .95rem;
+  }
 
-    header h1 {
-      font-size: clamp(2.2rem, 4vw, 3.2rem);
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
+  .nav-links a {
+    color: #6e6e6e;
+    transition: opacity .25s ease, color .25s ease;
+    opacity: .75;
+  }
 
-    header p {
-      max-width: 720px;
-      margin: auto;
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
+  .nav-links a:hover {
+    opacity: 1;
+    color: #b3b3b3;
+  }
 
-    section {
-      max-width: 1200px;
-      margin: auto;
-      padding: 80px 24px;
-    }
+  .agendamento-btn {
+    border: 2px solid #e10600;
+    padding: 8px 14px;
+    border-radius: 8px;
+    color: #fff;
+    background: transparent;
+    transition: all .25s ease;
+    font-weight: 600;
+    margin-left: 16px;
+  }
 
-    .section-title {
-      font-size: 1.6rem;
-      font-weight: 600;
-      margin-bottom: 40px;
-    }
+  .agendamento-btn:hover {
+    background: #fff;
+    color: #e10600;
+  }
 
-    .services {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 24px;
-    }
+  /* SECTION: ABORDAGEM */
+  #abordagem {
+    padding: 100px 24px 60px; /* espaço extra no topo para o header fixo */
+    background: #121212;
+    color: #e1e1e1;
+    max-width: 1200px;
+    margin: auto;
+  }
 
-    .card {
-      background-color: var(--surface);
-      padding: 32px;
-      border-radius: 12px;
-      transition: transform .3s ease, background .3s ease;
-    }
+  #abordagem h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+    text-align: center;
+    color: #fff;
+  }
 
-    .card:hover {
-      transform: translateY(-4px);
-      background-color: #1d1d1d;
-    }
+  #abordagem p {
+    max-width: 880px;
+    margin: 14px auto;
+    line-height: 1.6;
+    font-size: 1.05rem;
+    color: #ccc;
+  }
+</style>
 
-    .card h3 {
-      margin-bottom: 12px;
-      font-size: 1.1rem;
-      font-weight: 500;
-    }
+<!-- NAVIGATION -->
+<nav class="navbar">
+  <div class="logo-container">
+    <div class="logo-circle">C</div>
+    <div class="logo-text">ChopStudios</div>
+  </div>
 
-    .card p {
-      color: var(--muted);
-      font-size: .95rem;
-    }
+  <div class="nav-links">
+    <a href="#servicos">Serviços</a>
+    <a href="#portfolio">Portfólio</a>
+    <a href="#abordagem">Abordagem</a>
+    <a href="#contactos">Contactos</a>
+    <a href="#agendar" class="agendamento-btn">Agendar</a>
+  </div>
+</nav>
 
-    .portfolio {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-    }
+<!-- SECÇÃO ABORDAGEM -->
+<section id="abordagem">
+  <h2>Como Trabalhamos</h2>
+  <p>
+    Cada projeto da ChopStudios é conduzido com foco na visão do cliente e na qualidade profissional. 
+    A nossa abordagem combina criatividade visual com estratégia de comunicação para produzir conteúdos 
+    que engajam audiências e reforçam a presença da tua marca.
+  </p>
+  <p>
+    Trabalhamos de forma colaborativa, aprendendo a visão do cliente e alinhando-a com as melhores práticas 
+    de produção multimédia. A nossa promessa é entregar resultados que elevem a tua comunicação visual, 
+    gerando confiança e impacto emocional — do planeamento à entrega final.
+  </p>
+  <p>
+    Esta secção resume o nosso ethos e processo, explicando não só o que fazemos, mas como e porquê o fazemos.
+    Tal como outras agências de comunicação profissional explicam a sua abordagem de forma transparente, 
+    este texto permite aos visitantes entenderem o modus operandi do ChopStudios e o valor que trazem aos projetos.
+  </p>
+</section>
 
-    .portfolio-item {
-      background: #222;
-      height: 220px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: .9rem;
-    }
-
-    .contact {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 24px;
-    }
-
-    .contact-item {
-      background-color: var(--surface);
-      padding: 28px;
-      border-radius: 12px;
-    }
-
-    footer {
-      padding: 40px 24px;
-      text-align: center;
-      color: var(--muted);
-      font-size: .85rem;
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <h1>ChopStudios</h1>
-    <p>Estúdio criativo especializado em fotografia, vídeo e multimédia. Criamos conteúdos visuais profissionais que comunicam, emocionam e geram confiança.</p>
-  </header>
-
-  <section>
-    <h2 class="section-title">Serviços</h2>
-    <div class="services">
-      <div class="card"><h3>Sessões Fotográficas</h3><p>Fotografia profissional para marcas, artistas e projetos pessoais.</p></div>
-      <div class="card"><h3>Captura & Edição de Vídeo</h3><p>Produção de vídeo com foco em narrativa, qualidade e impacto visual.</p></div>
-      <div class="card"><h3>Reportagem de Eventos</h3><p>Cobertura de casamentos e eventos com abordagem documental.</p></div>
-      <div class="card"><h3>Videoclips</h3><p>Criação de videoclips para artistas e bandas.</p></div>
-      <div class="card"><h3>Produção Musical</h3><p>Captação e produção de música para artistas individuais e bandas.</p></div>
-      <div class="card"><h3>Gestão de Redes Sociais</h3><p>Planeamento, criação e gestão de conteúdos digitais.</p></div>
-      <div class="card"><h3>Impressão Fotográfica</h3><p>Impressões de alta qualidade para exposições e projetos pessoais.</p></div>
-    </div>
-  </section>
-
-  <section>
-    <h2 class="section-title">Portfólio</h2>
-    <div class="portfolio">
-      <div class="portfolio-item">Projeto Fotográfico</div>
-      <div class="portfolio-item">Vídeo Institucional</div>
-      <div class="portfolio-item">Evento / Casamento</div>
-    </div>
-  </section>
-
-  <section>
-    <h2 class="section-title">Contacto</h2>
-    <div class="contact">
-      <div class="contact-item">Email<br><strong>contacto@chopstudios.pt</strong></div>
-      <div class="contact-item">Instagram<br><strong>@chopstudios</strong></div>
-      <div class="contact-item">Telefone<br><strong>+351 XXX XXX XXX</strong></div>
-      <div class="contact-item">WhatsApp<br><strong>+351 XXX XXX XXX</strong></div>
-    </div>
-  </section>
-
-  <footer>
-    © 2025 ChopStudios. Todos os direitos reservados.
-  </footer>
-
-</body>
-</html>
+<script>
+  document.querySelectorAll('.nav-links a[href^="#"]').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const targetId = this.getAttribute('href').substring(1);
+      document.getElementById(targetId).scrollIntoView({
+        behavior: 'smooth'
+      });
+    });
+  });
+</script>
